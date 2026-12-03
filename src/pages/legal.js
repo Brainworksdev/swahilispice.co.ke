@@ -5,6 +5,7 @@ import { esc, eyebrow, telHref, waHref } from '../components/ui.js';
 const LAST_UPDATED = '13 November 2026';
 const phone = `<a href="${telHref()}">${site.phone.display}</a>`;
 const whatsapp = `<a href="${waHref()}" target="_blank" rel="noopener">WhatsApp ${site.phone.display}</a>`;
+const email = site.email ? `, or email <a href="mailto:${site.email}">${site.email}</a>` : '';
 const location = site.address ? [site.address.locality, site.address.region, 'Kenya'].filter(Boolean).join(', ') : 'Kenya';
 
 const slug = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
@@ -42,7 +43,7 @@ const privacySections = () => [
   {
     h: 'Who we are',
     body: `<p>This website, <strong>swahilispice.co.ke</strong>, is operated by ${esc(site.name)}, ${esc(location)} (“we”, “us”, “our”). We are the data controller for the personal data described in this policy.</p>
-    <p>We respect your privacy and handle personal data in line with the <strong>Data Protection Act, 2019</strong> of Kenya. If you have any questions about this policy, contact us on ${phone} or ${whatsapp}.</p>`,
+    <p>We respect your privacy and handle personal data in line with the <strong>Data Protection Act, 2019</strong> of Kenya. If you have any questions about this policy, contact us on ${phone}, ${whatsapp}${email}.</p>`,
   },
   {
     h: 'Information we collect',
@@ -109,7 +110,7 @@ const privacySections = () => [
       <li>object to us processing your data;</li>
       <li>ask for your data in a portable format, where this applies.</li>
     </ul>
-    <p>To use any of these rights, contact us on ${phone} or ${whatsapp}. We may need to confirm your identity before acting on a request.</p>
+    <p>To use any of these rights, contact us on ${phone}, ${whatsapp}${email}. We may need to confirm your identity before acting on a request.</p>
     <p>If you are not satisfied with our response, you can complain to the <strong>Office of the Data Protection Commissioner</strong> (<a href="https://www.odpc.go.ke" target="_blank" rel="noopener">odpc.go.ke</a>).</p>`,
   },
   {
@@ -169,7 +170,7 @@ const termsSections = () => [
   },
   {
     h: 'Changes and contact',
-    body: `<p>We may update these terms from time to time. The version on this page applies from the “last updated” date shown. For any questions, contact us on ${phone} or ${whatsapp}.</p>`,
+    body: `<p>We may update these terms from time to time. The version on this page applies from the “last updated” date shown. For any questions, contact us on ${phone}, ${whatsapp}${email}.</p>`,
   },
 ];
 

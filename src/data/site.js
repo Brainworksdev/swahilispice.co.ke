@@ -43,7 +43,7 @@ const site = {
     "Hello Swahili Spice Hostel, I'd like to enquire about accommodation. Could you please share your availability and rates? Thank you.",
 
   // Not yet provided by the business — leave null until confirmed.
-  email: null,
+  email: 'info@swahilispice.co.ke',
   // Confirmed: Mombasa. Add the street / building name when available.
   address: { street: null, locality: 'Mombasa', region: null, postalCode: null, country: 'KE' },
   foundingYear: 2019, // confirmed
